@@ -1,0 +1,44 @@
+### Register user
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "Test123456!"
+}
+
+### Upload document
+POST http://localhost:3000/documents/upload
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhNjQxZjc3Mi0wMjlkLTRiN2ItOGIxOS1jNmMxZWMxZmVhZmYiLCJlbWFpbCI6InRlc3RAZXhhbXBsZS5jb20iLCJpYXQiOjE3ODIwMTQzNzQsImV4cCI6MTc4MjEwMDc3NH0.w92dDf8eS-LLDqqtDc7uAEh_sNALZtjxwS6I3NC0pPA
+
+< ./sample.pdf
+
+### Upload PDF document
+POST http://localhost:3000/documents/upload
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhNjQxZjc3Mi0wMjlkLTRiN2ItOGIxOS1jNmMxZWMxZmVhZmYiLCJlbWFpbCI6InRlc3RAZXhhbXBsZS5jb20iLCJpYXQiOjE3ODIwMTUwMDcsImV4cCI6MTc4MjEwMTQwN30.PO_6YWH9OYZeZEjIxT0vCjjEFpq33z99fcSfoEmwiJw
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary
+
+------WebKitFormBoundary
+Content-Disposition: form-data; name="file"; filename="sample.pdf"
+Content-Type: application/pdf
+
+< ./sample.pdf
+------WebKitFormBoundary--
+
+### Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "Test123456!"
+}
+
+### Get user documents
+GET http://localhost:3000/documents
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhNjQxZjc3Mi0wMjlkLTRiN2ItOGIxOS1jNmMxZWMxZmVhZmYiLCJlbWFpbCI6InRlc3RAZXhhbXBsZS5jb20iLCJpYXQiOjE3ODIwMTUwMDcsImV4cCI6MTc4MjEwMTQwN30.PO_6YWH9OYZeZEjIxT0vCjjEFpq33z99fcSfoEmwiJw
+Content-Type: multipart/form-data; boundary=----WebKitFormBoundary
+
+### Delete document
+DELETE http://localhost:3000/documents/40a50703-1aa9-40df-bbde-732ec58a9b84
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJhNjQxZjc3Mi0wMjlkLTRiN2ItOGIxOS1jNmMxZWMxZmVhZmYiLCJlbWFpbCI6InRlc3RAZXhhbXBsZS5jb20iLCJpYXQiOjE3ODIwMTUwMDcsImV4cCI6MTc4MjEwMTQwN30.PO_6YWH9OYZeZEjIxT0vCjjEFpq33z99fcSfoEmwiJw

@@ -1,0 +1,26 @@
+### Register user
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "Test123456!"
+}
+
+### Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "Test123456!"
+}
+
+### Query documents
+POST http://localhost:3000/chat/query
+Authorization: Bearer PASTE_ACTUAL_TOKEN_HERE
+Content-Type: application/json
+
+{
+  "question": "What documents do I have?"
+}
